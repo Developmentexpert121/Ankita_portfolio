@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ankita Thakur | AI Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Ankita Thakur, an AI full stack developer working with React.js, Next.js, TypeScript, Node.js, AWS and RAG applications.">
+  <meta property="og:title" content="Ankita Thakur | AI Full Stack Developer">
+  <meta property="og:description" content="I turn operational problems into clear, dependable software.">
+  <meta name="theme-color" content="#e4ebe6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2022'/%3E%3Cpath d='M16 14 28 20 16 26 4 20z' fill='%2300f050'/%3E%3Cpath d='M16 6 28 12 16 18 4 12z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+  <script>
+    // On refresh, always start at the top banner (must run before the page is drawn)
+    history.scrollRestoration = "manual";
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      addEventListener("DOMContentLoaded", () => scrollTo({ top: 0, behavior: "instant" }));
+    }
+  </script>
+  <script>
+    // The page's colours and text style, applied before the page is drawn
+    const LOOK = { move: "full", hue: 0, vivid: 1, headFont: "Archivo", textFont: "Archivo", headSize: 100, textSize: 100, headWeight: 0, headSpacing: 0, lineSpace: 100 };
+    let look = { ...LOOK };
+    function applyLook() {
+      const html = document.documentElement, set = (k, v) => html.style.setProperty(k, v);
+      const face = (name) => `"${name}", ${/Lora|Fraunces/.test(name) ? "Georgia, serif" : '"Segoe UI", system-ui, sans-serif'}`;
+      for (const name of new Set([look.headFont, look.textFont])) {
+        if (name === "Archivo" || document.querySelector(`link[data-font="${name}"]`)) continue;
+        const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href: `https://fonts.googleapis.com/css2?family=${name.replaceAll(" ", "+")}:wght@${/Lora|Space/.test(name) ? "400..700" : "400..800"}&display=swap` });
+        link.dataset.font = name;
+        document.head.append(link);
+      }
+      set("--hue", look.hue); set("--vivid", look.vivid);
+      set("--font", face(look.textFont)); set("--head-font", face(look.headFont));
+      set("--head-size", look.headSize / 100); set("--text-size", look.textSize / 100);
+      set("--head-weight", look.headWeight); set("--head-spacing", `${look.headSpacing / 1000}em`); set("--line-space", look.lineSpace / 100);
+      html.dataset.move = look.move;
+      html.classList.toggle("large-text", look.headSize > 105 || look.textSize > 105 || look.lineSpace > 110);
+    }
+    applyLook();
+  </script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <link rel="stylesheet" href="style.css?v=99">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <div class="loader" aria-hidden="true">
+    <!-- Greetings: the first and last stay longer, the rest flash by -->
+    <p><b lang="en" style="--i:0">Hello</b><b lang="fr" style="--i:1">Bonjour</b><b lang="it" style="--i:2">Ciao</b><b lang="pt" style="--i:3">Olá</b><b lang="ja" style="--i:4">こんにちは</b><b lang="sv" style="--i:5">Hallå</b><b lang="de" style="--i:6">Guten Tag</b><b lang="es" style="--i:7">Hola</b><b lang="hi" style="--i:8">नमस्ते</b></p>
+  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header>
+    <a class="logo" href="#top" aria-label="Ankita Thakur, home"><span>A</span>T</a>
+    <nav aria-label="Main">
+      <a href="#intro">About</a>
+      <a href="#work">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+
+  <main>
+    <section class="welcome" id="home">
+      <canvas class="dust" aria-hidden="true"></canvas>
+      <img class="portrait" src="assets/ankita-thakur.webp?v=2" width="985" height="1088" alt="Ankita Thakur" fetchpriority="high">
+      <canvas class="dust near" aria-hidden="true"></canvas>
+      <p class="badge"><span>7+ Years<br>of<br>Experience</span>
+        <i aria-hidden="true"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M8.5 14h31M8.5 34h31"/><ellipse class="m1" cx="24" cy="24" rx="19" ry="19"/><ellipse class="m2" cx="24" cy="24" rx="19" ry="19"/><ellipse class="m3" cx="24" cy="24" rx="19" ry="19"/></svg></i></p>
+      <p class="role"><a href="#intro" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 7v12H7"/></svg></a>Freelance<br>AI Full Stack Developer</p>
+      <p class="name"><span class="sr">Ankita Thakur</span><span class="track" aria-hidden="true"><b>Ankita Thakur —&nbsp;</b><b>Ankita Thakur —&nbsp;</b><b>Ankita Thakur —&nbsp;</b><b>Ankita Thakur —&nbsp;</b></span></p>
+    </section>
+
+    <section id="toolkit" hidden>
+      <div class="wrap">
+        <h2>My Toolkit</h2>
+        <div class="kinds" role="group" aria-label="Highlight a type of technology"><button type="button" class="front" aria-pressed="false" data-kind="front">Frontend</button><button type="button" class="back" aria-pressed="false" data-kind="back">Backend</button><button type="button" class="data" aria-pressed="false" data-kind="data">Databases</button><button type="button" class="ai" aria-pressed="false" data-kind="ai">AI</button><button type="button" class="ship" aria-pressed="false" data-kind="ship">Delivery</button></div>
+      </div>
+      <div class="belts">
+        <div class="belt"><ul><li class="front">React.js</li><li class="back">Node.js</li><li class="front">Next.js</li><li class="back">ExpressJS</li><li class="front">TypeScript</li><li class="back">REST APIs</li><li class="front">JavaScript</li><li class="back">TypeORM</li><li class="front">HTML5</li><li class="back">Python</li><li class="front">CSS3</li></ul></div>
+        <div class="belt back"><ul><li class="data">PostgreSQL</li><li class="ai">RAG applications</li><li class="ship">AWS</li><li class="data">MongoDB</li><li class="ai">Chatbots</li><li class="ship">Git</li><li class="data">MySQL</li><li class="ai">Voice agents</li><li class="ship">CI/CD</li><li class="data">SQLite</li><li class="ai">Semantic search</li><li class="ship">Automated testing</li></ul></div>
+      </div>
+    </section>
+
+    <section class="orbit" id="intro">
+      <div class="wrap lead-in">
+        <h1><span>AI Full Stack</span> <span>Developer</span></h1>
+        <div class="brief">
+        <p><strong>Hey, I'm Ankita</strong> A 7+ Years Experienced AI Full Stack Developer passionate about turning big ideas into exceptional digital experiences.</p>
+        <p>I don't just build websites, I build digital experiences that stand out, perform, and leave an impression.</p>
+        </div>
+        <div class="next-step">
+          <div class="actions">
+            <a class="button" href="#work">View Work</a>
+            <button class="button ghost" type="button" data-open-form>Start a Project</button>
+          </div>
+          <a class="download" href="assets/Ankita_Thakur_CV.pdf?v=4" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 16v4h16v-4"/></svg>Download CV</a>
+        </div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <figure class="shot"><div class="photo"><img src="assets/desk.webp" alt="" width="900" height="600" draggable="false"></div>
+          <div class="floater left"><h4>Invoice reconciliation</h4><p class="line"><b>1041</b>500 / 500<i class="tag yes">Matched</i></p><p class="line"><b>1042</b>320 / 200<i class="tag no">Partial payment</i></p></div></figure>
+        <figure class="shot"><div class="photo"><img src="assets/stockroom.webp" alt="" width="900" height="600" draggable="false"></div>
+          <div class="floater right"><h4>Stock movements</h4><p class="line"><i class="tag yes">Receipt</i>Supplier to Central<b>+120</b></p><p class="line"><i class="tag">Transfer</i>Central to North<b>40</b></p><p class="line"><i class="tag no">Dispatch</i>North to customer<b>−12</b></p></div></figure>
+        <figure class="shot"><div class="photo"><img src="assets/papers.webp" alt="" width="900" height="600" draggable="false"></div>
+          <div class="floater left talk"><p>What does the agreement cover?</p><p>Parts and labour are both covered.<i class="tag yes">Source: section 4</i></p></div></figure>
+        <figure class="shot"><div class="photo"><img src="assets/servers.webp" alt="" width="900" height="600" draggable="false"></div>
+          <div class="floater left editor"><div class="bar"><b></b><b></b><b></b>developer.ts</div>
+          <pre><span><em style="--n:19;--t:2.70s;--d:0.61s"><i class="w">const</i> developer = {</em></span><span><em style="--n:22;--t:3.36s;--d:0.70s"><i class="k">name</i>: <i class="s">"Ankita Thakur"</i>,</em></span><span><em style="--n:32;--t:4.11s;--d:0.93s"><i class="k">role</i>: <i class="s">"AI Full Stack Developer"</i>,</em></span><span><em style="--n:30;--t:5.09s;--d:0.96s"><i class="k">frontend</i>: <i class="s">"React.js, Next.js"</i>,</em></span><span><em style="--n:30;--t:6.10s;--d:0.96s"><i class="k">backend</i>: <i class="s">"Node.js, ExpressJS"</i>,</em></span><span><em style="--n:23;--t:7.11s;--d:0.74s"><i class="k">language</i>: <i class="s">"TypeScript"</i>,</em></span><span><em style="--n:33;--t:7.90s;--d:1.06s"><i class="k">databases</i>: <i class="s">"PostgreSQL, MongoDB"</i>,</em></span><span><em style="--n:13;--t:9.00s;--d:0.42s"><i class="k">cloud</i>: <i class="s">"AWS"</i>,</em></span><span><em style="--n:23;--t:9.47s;--d:0.74s"><i class="k">ai</i>: <i class="s">"RAG applications"</i>,</em></span><span><em style="--n:14;--t:10.25s;--d:0.45s"><i class="k">projects</i>: <i class="s">"16"</i></em></span><span><em style="--n:2;--t:10.75s;--d:0.06s">};</em></span><span><em style="--n:0;--t:10.87s;--d:0.03s"></em></span><span><em style="--n:35;--t:10.95s;--d:1.12s"><i class="w">const</i> <i class="f">build</i> = () =&gt; <i class="k">ideas</i> + <i class="s">"Code"</i>;</em></span></pre></div></figure>
+        <figure class="shot"><div class="photo"><img src="assets/gloves.webp" alt="" width="900" height="600" draggable="false"></div>
+          <div class="floater left"><h4>Branch balances</h4><p class="level">Central<i style="--w:80%"></i><b>80</b></p><p class="level">North<i style="--w:28%;--c:var(--coral)"></i><b>28</b></p></div></figure>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="wrap">I believe technology has the power to turn <em>extraordinary ideas into reality.</em></h2>
+    </section>
+
+    <section class="hall" id="services" aria-label="Services and selected work">
+      <div class="h-stage">
+        <img class="h-still" src="services/pictures/hall.webp" width="1600" height="1000" alt="" loading="lazy">
+        <canvas aria-hidden="true"></canvas>
+        <div class="h-space" aria-hidden="true"></div>
+        <div class="h-intro">
+          <h2>Services</h2>
+          <p>Four kinds of work I take on, from internal tools to AI.</p>
+        </div>
+        <div class="h-ticker" aria-hidden="true"><p><i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK<i></i><b>SERVICES</b>SELECTED WORK</p></div>
+        <div class="h-block h-services">
+          <h3>Choose a service to see its projects.</h3>
+          <ul class="h-list">
+            <li><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/ops.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>01</b> / 04</span><span class="h-badge">4 projects</span><span class="h-words"><strong>Operational systems</strong><span class="h-line1">Software for inventory visibility, client collaboration, financial reconciliation and field service delivery.</span></span></span></button></li>
+            <li><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/platforms.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>02</b> / 04</span><span class="h-badge">4 projects</span><span class="h-words"><strong>Platforms and business tools</strong><span class="h-line1">Application projects spanning rental operations, AI services, business workflows and interactive commerce.</span></span></span></button></li>
+            <li><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/products.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>03</b> / 04</span><span class="h-badge">4 projects</span><span class="h-words"><strong>Product experiences</strong><span class="h-line1">Customer-facing applications for business discovery, hiring, service discovery and AI-assisted content.</span></span></span></button></li>
+            <li><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/rag.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>04</b> / 04</span><span class="h-badge">4 projects</span><span class="h-words"><strong>RAG and intelligent workflows</strong><span class="h-line1">Projects focused on document-grounded answers, semantic product discovery and agentic marketing workflows.</span></span></span></button></li>
+          </ul>
+        </div>
+        <div class="h-block h-projects">
+          <h3 class="h-chosen">Operational systems</h3>
+          <p class="h-covers"></p>
+          <ul class="h-track" data-title="Operational systems" data-covers="Inventory visibility|Client collaboration|Financial reconciliation|Field service delivery">
+            <li data-name="Multi-Branch Inventory and Order Ledger"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/ops0.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>01</b> / 04</span><span class="h-badge">TypeScript</span><span class="h-words"><strong>Multi-Branch Inventory and Order Ledger</strong><span class="h-line1">An inventory and order ledger for multi-location retail operations.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Multi-Branch Inventory and Order Ledger</h3><ul class="h-tags"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li></ul><p class="h-lead">An inventory and order ledger for multi-location retail operations. Movement-based records track transfers, purchase receipts and customer dispatches, with branch balances and reorder thresholds.</p><p>Each transfer, purchase receipt and dispatch is represented as a movement entry, making it possible to trace stock changes back to the underlying activity. Branch-level balance snapshots and low-stock thresholds give warehouse and sales teams a common view of availability. Standardized order transitions help coordinate fulfillment across locations and reduce reliance on disconnected spreadsheets.</p><p><b>Focus</b> Data integrity, inventory visibility and consistent order status.</p></div></li>
+            <li data-name="Automated Billing and Invoice Reconciliation"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/ops1.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>02</b> / 04</span><span class="h-badge">Python</span><span class="h-words"><strong>Automated Billing and Invoice Reconciliation</strong><span class="h-line1">A reconciliation service that compares billing records with payment settlements and highlights partial payments, duplicate charges and rate mismatches in a focused review queue.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Automated Billing and Invoice Reconciliation</h3><ul class="h-tags"><li>Python</li><li>SQL</li><li>Scheduled task pipelines</li></ul><p class="h-lead">A reconciliation service that compares billing records with payment settlements and highlights partial payments, duplicate charges and rate mismatches in a focused review queue.</p><p>Exact and tolerance-based matching rules organize billing exceptions for finance review. Instead of checking every exported ledger row manually, users can concentrate on records that do not align with expected settlements. Source transaction references and timestamps preserve the context behind adjustments, supporting a clear review trail and repeatable reconciliation process.</p><p><b>Focus</b> Matching rules, exception handling and transaction audit trails.</p></div></li>
+            <li data-name="Client Onboarding and Milestone Portal"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/ops2.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>03</b> / 04</span><span class="h-badge">React</span><span class="h-words"><strong>Client Onboarding and Milestone Portal</strong><span class="h-line1">A shared onboarding workspace that organizes intake questions, document uploads, approval checkpoints and project milestones.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Client Onboarding and Milestone Portal</h3><ul class="h-tags"><li>React</li><li>REST APIs</li><li>Relational database</li></ul><p class="h-lead">A shared onboarding workspace that organizes intake questions, document uploads, approval checkpoints and project milestones. Activity history and deadline visibility help clients and delivery teams see the next step.</p><p>The workflow groups intake questions, file submissions and sign-off checkpoints into guided stages. Project managers can review pending deliverables, while clients can see what information or approval is needed next. A shared activity history and milestone timeline provide context for follow-ups and make delivery bottlenecks easier to identify before deadlines are affected.</p><p><b>Focus</b> Client collaboration, guided workflows and delivery tracking.</p></div></li>
+            <li data-name="Field Service Dispatch and Reporting Console"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/ops3.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>04</b> / 04</span><span class="h-badge">Web frontend</span><span class="h-words"><strong>Field Service Dispatch and Reporting Console</strong><span class="h-line1">A dispatch console for scheduled maintenance and urgent service requests.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Field Service Dispatch and Reporting Console</h3><ul class="h-tags"><li>Web frontend</li><li>Backend API</li><li>Reporting layer</li></ul><p class="h-lead">A dispatch console for scheduled maintenance and urgent service requests. It brings technician availability, job notes, parts usage and completion status into a shared operational view.</p><p>Service coordinators can consider technician availability, service priority and previous job history when assigning work. Technicians record notes, parts used and job completion updates from the field. These operational records feed filterable summaries by technician, client and service category, bringing dispatch activity and reporting into the same workflow.</p><p><b>Focus</b> Ticket assignment and reporting by technician, client and service.</p></div></li>
+          </ul>
+          <ul class="h-track" data-title="Platforms and business tools" data-covers="Rental operations|AI services|Business workflows|Interactive commerce">
+            <li data-name="BoxxerWorld"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/platforms0.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>01</b> / 04</span><span class="h-badge">Angular</span><span class="h-words"><strong>BoxxerWorld</strong><span class="h-line1">An ecommerce experience that lets customers personalize boxing gear by choosing colours, text, logos and materials, with a live preview before purchase.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">BoxxerWorld</h3><ul class="h-tags"><li>Angular</li><li>FeathersJS</li><li>Live product configurator</li></ul><p class="h-lead">An ecommerce experience that lets customers personalize boxing gear by choosing colours, text, logos and materials, with a live preview before purchase.</p><p>The configurator lets customers explore combinations of colours, logos, text and materials before making a purchase. Visual feedback helps communicate how a personalized item will look as choices change. Angular and FeathersJS support the implementation, with the shopping experience centered on bespoke boxing equipment rather than a fixed catalogue of identical products.</p><p><b>Focus</b> Interactive product configuration and personalized shopping.</p><a class="h-visit" href="https://www.boxxerworld.com" target="_blank" rel="noopener">Visit boxxerworld.com<span aria-hidden="true"> ↗</span></a></div></li>
+            <li data-name="PD Truck Rental"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/platforms1.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>02</b> / 04</span><span class="h-badge">AWS S3</span><span class="h-words"><strong>PD Truck Rental</strong><span class="h-line1">A truck-rental platform covering bookings, renewals, payments, contracts, insurance checks and pickup or drop-off workflows.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">PD Truck Rental</h3><ul class="h-tags"><li>AWS S3</li><li>Stripe</li><li>PDF contracts</li><li>Email and SMS</li></ul><p class="h-lead">A truck-rental platform covering bookings, renewals, payments, contracts, insurance checks and pickup or drop-off workflows. It brings rental administration into one connected application.</p><p>The application connects the customer booking journey with the administrative work that follows a rental. Renewals, contract documents, insurance checks and pickup or return steps can be coordinated alongside payment activity. Stripe, AWS S3 and email or SMS integrations support the surrounding payment, document and communication needs of the platform.</p><p><b>Focus</b> Transactional workflows, documents and customer notifications.</p><a class="h-visit" href="https://pdtruckrental.com" target="_blank" rel="noopener">Visit pdtruckrental.com<span aria-hidden="true"> ↗</span></a></div></li>
+            <li data-name="Yashraa AI"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/platforms2.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>03</b> / 04</span><span class="h-badge">Multi-LLM</span><span class="h-words"><strong>Yashraa AI</strong><span class="h-line1">A unified platform for accessing and managing AI models, chatbots and voice agents.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Yashraa AI</h3><ul class="h-tags"><li>Multi-LLM</li><li>Chatbots</li><li>Voice agents</li><li>SaaS</li></ul><p class="h-lead">A unified platform for accessing and managing AI models, chatbots and voice agents. The product brings multiple AI services into a common application experience.</p><p>Users can access different AI capabilities from a common workspace instead of moving between separate services for each task. The platform brings conversational interfaces, voice agents and multiple language models into one product. Its application focus is organizing those capabilities into a consistent experience for building, launching and managing AI-powered tools.</p><p><b>Focus</b> AI service integration and SaaS product workflows.</p><a class="h-visit" href="https://yashraa.ai" target="_blank" rel="noopener">Visit yashraa.ai<span aria-hidden="true"> ↗</span></a></div></li>
+            <li data-name="SignSuiteIQ"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/platforms3.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>04</b> / 04</span><span class="h-badge">AI-assisted business application</span><span class="h-words"><strong>SignSuiteIQ</strong><span class="h-line1">A platform for sign companies that creates building-based sign mockups and proposals, alongside scheduling and job tracking for installation teams.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">SignSuiteIQ</h3><ul class="h-tags"><li>AI-assisted business application</li><li>Build tool: Replit</li></ul><p class="h-lead">A platform for sign companies that creates building-based sign mockups and proposals, alongside scheduling and job tracking for installation teams.</p><p>The workflow starts with a photograph of a customer&#x27;s building and uses it to create a visual sign concept that can be included in a proposal. Scheduling and job tracking extend the experience beyond the sales stage, giving installation teams a connected way to coordinate the work once a project moves forward.</p><p><b>Focus</b> Proposal creation and operational coordination.</p><a class="h-visit" href="https://www.signsuiteiq.ai" target="_blank" rel="noopener">Visit signsuiteiq.ai<span aria-hidden="true"> ↗</span></a></div></li>
+          </ul>
+          <ul class="h-track" data-title="Product experiences" data-covers="Business discovery|Hiring|Service discovery|AI-assisted content">
+            <li data-name="IdeaToLaunch"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/products0.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>01</b> / 04</span><span class="h-badge">Business validation application</span><span class="h-words"><strong>IdeaToLaunch</strong><span class="h-line1">A product that helps entrepreneurs explore business ideas and assess market demand, competition and earning potential before committing to a launch.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">IdeaToLaunch</h3><ul class="h-tags"><li>Business validation application</li><li>Build tool: Lovable</li></ul><p class="h-lead">A product that helps entrepreneurs explore business ideas and assess market demand, competition and earning potential before committing to a launch.</p><p>The product organizes questions about market size, competition and earning potential into an idea-validation experience. Entrepreneurs can use it to investigate an existing concept or explore suggestions when they do not yet have a clear direction. Its purpose is to bring early business research into a more structured decision process before launch.</p><p><b>Focus</b> Guided discovery and business validation.</p><a class="h-visit" href="https://ideatolaunch.co" target="_blank" rel="noopener">Visit ideatolaunch.co<span aria-hidden="true"> ↗</span></a></div></li>
+            <li data-name="Zenterview"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/products1.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>02</b> / 04</span><span class="h-badge">AI hiring platform</span><span class="h-words"><strong>Zenterview</strong><span class="h-line1">A hiring application designed to help teams review applicant pools, identify promising candidates and move through screening with clearer information.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Zenterview</h3><ul class="h-tags"><li>AI hiring platform</li><li>Build tool: Lovable</li></ul><p class="h-lead">A hiring application designed to help teams review applicant pools, identify promising candidates and move through screening with clearer information.</p><p>The screening experience brings applicant information into a focused workflow so hiring teams can identify promising talent and decide which candidates to review further. It is designed to reduce the effort of working through large applicant pools and help recruiters move relevant candidates forward. Lovable supports the application build process.</p><p><b>Focus</b> Candidate discovery and hiring workflow support.</p><a class="h-visit" href="https://zenterview.ai" target="_blank" rel="noopener">Visit zenterview.ai<span aria-hidden="true"> ↗</span></a></div></li>
+            <li data-name="Just Jump USA"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/products2.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>03</b> / 04</span><span class="h-badge">Service marketplace</span><span class="h-words"><strong>Just Jump USA</strong><span class="h-line1">A roadside-assistance marketplace where users can browse verified local providers, compare pricing and reviews, and connect with a provider when help is needed.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Just Jump USA</h3><ul class="h-tags"><li>Service marketplace</li><li>Build tool: Lovable</li></ul><p class="h-lead">A roadside-assistance marketplace where users can browse verified local providers, compare pricing and reviews, and connect with a provider when help is needed.</p><p>The service-discovery journey presents local provider information, upfront pricing and customer reviews so users can compare available help. Customers connect directly when roadside assistance is needed, rather than relying on an annual membership arrangement. The product focuses on making provider selection and access to assistance easier to navigate at the time of need.</p><p><b>Focus</b> Provider discovery, price visibility and service access.</p><a class="h-visit" href="https://justjumpusa.com" target="_blank" rel="noopener">Visit justjumpusa.com<span aria-hidden="true"> ↗</span></a></div></li>
+            <li data-name="SuperContent AI"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/products3.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>04</b> / 04</span><span class="h-badge">Generative AI</span><span class="h-words"><strong>SuperContent AI</strong><span class="h-line1">A content platform that generates marketing and website copy in more than 25 languages, helping teams produce content across multiple markets.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">SuperContent AI</h3><ul class="h-tags"><li>Generative AI</li><li>Content generation web platform</li></ul><p class="h-lead">A content platform that generates marketing and website copy in more than 25 languages, helping teams produce content across multiple markets.</p><p>The application supports teams producing copy for marketing campaigns and websites across different languages. Content generation is organized around reducing the effort required to prepare text for multiple audiences. The multilingual interface supports recurring editorial work and content preparation for different audiences.</p><p><b>Focus</b> Multilingual content workflows and AI application design.</p></div></li>
+          </ul>
+          <ul class="h-track" data-title="RAG and intelligent workflows" data-covers="Document-grounded answers|Semantic product discovery|Agentic marketing workflows">
+            <li data-name="BotCraft"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/rag0.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>01</b> / 04</span><span class="h-badge">RAG</span><span class="h-words"><strong>BotCraft</strong><span class="h-line1">A chatbot builder that turns uploaded documents into a question-answering experience.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">BotCraft</h3><ul class="h-tags"><li>RAG</li><li>Document-grounded chatbot</li><li>Build tool: Claude Code</li></ul><p class="h-lead">A chatbot builder that turns uploaded documents into a question-answering experience. Responses use the supplied material and show the sources behind the answers.</p><p>Users provide a document as the knowledge source and interact with the resulting assistant through questions. The chatbot retrieves relevant material and uses it to ground responses, with references showing where an answer came from. This makes the document useful as an interactive information resource rather than requiring users to search through it manually.</p><p><b>Focus</b> Knowledge retrieval, grounded responses and source references.</p><a class="h-visit" href="https://botcraft.devexhub.com" target="_blank" rel="noopener">Visit botcraft.devexhub.com<span aria-hidden="true"> ↗</span></a></div></li>
+            <li data-name="RAG Knowledge Base Assistant"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/rag1.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>02</b> / 04</span><span class="h-badge">RAG</span><span class="h-words"><strong>RAG Knowledge Base Assistant</strong><span class="h-line1">A text and voice assistant that answers questions using an organization&#x27;s internal knowledge, making company information easier for staff or customers to access.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">RAG Knowledge Base Assistant</h3><ul class="h-tags"><li>RAG</li><li>AI chatbot</li><li>Voice assistant</li></ul><p class="h-lead">A text and voice assistant that answers questions using an organization&#x27;s internal knowledge, making company information easier for staff or customers to access.</p><p>The assistant connects natural-language questions with information held in an internal knowledge collection. Text and voice interactions offer different ways to access the same underlying material. Its purpose is to make business information easier to find and use, while keeping the answer grounded in company knowledge rather than relying only on general model responses.</p><p><b>Focus</b> Knowledge access through natural-language questions.</p></div></li>
+            <li data-name="IntelliVerse X Chat"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/rag2.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>03</b> / 04</span><span class="h-badge">Python</span><span class="h-words"><strong>IntelliVerse X Chat</strong><span class="h-line1">A product-recommendation chatbot connected to a Django backend and product database.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">IntelliVerse X Chat</h3><ul class="h-tags"><li>Python</li><li>Django</li><li>NLP</li><li>FAISS</li><li>Semantic search</li></ul><p class="h-lead">A product-recommendation chatbot connected to a Django backend and product database. Intent recognition and semantic search retrieve relevant products as chat cards with pricing and availability.</p><p>The workflow combines intent recognition with FAISS-powered semantic retrieval to identify and rank products relevant to a shopper&#x27;s request. Results are presented as interactive cards with product images, prices and live availability. The Django backend and product database connect the conversation to catalogue information, turning search results into an actionable shopping experience.</p><p><b>Focus</b> Conversational product discovery and recommendation retrieval.</p></div></li>
+            <li data-name="Epiminds"><button class="h-card" type="button"><span class="h-face"><img src="services/pictures/rag3.webp" width="1200" height="900" alt="" loading="lazy"><span class="h-shade"></span><span class="h-no"><b>04</b> / 04</span><span class="h-badge">Generative AI</span><span class="h-words"><strong>Epiminds</strong><span class="h-line1">An agentic marketing platform where AI workers support campaign planning, content creation, campaign launches and ongoing optimization.</span></span></span></button>
+              <div class="h-full" hidden><h3 tabindex="-1">Epiminds</h3><ul class="h-tags"><li>Generative AI</li><li>Agentic AI</li><li>Marketing automation</li></ul><p class="h-lead">An agentic marketing platform where AI workers support campaign planning, content creation, campaign launches and ongoing optimization.</p><p>The product treats marketing as a sequence of connected activities rather than a single content-generation task. AI workers contribute to planning, creative production, launch execution and ongoing improvement. This agentic approach supports continuity across the campaign lifecycle and brings multiple marketing tasks into a coordinated application workflow.</p><p><b>Focus</b> Coordinated AI workflows across the marketing lifecycle.</p><a class="h-visit" href="https://epiminds.com" target="_blank" rel="noopener">Visit epiminds.com<span aria-hidden="true"> ↗</span></a></div></li>
+          </ul>
+          <div class="h-steps"><span class="h-count"><b>01</b> / 04</span><span class="h-line"><i></i></span><button class="h-round h-back1" type="button" aria-label="Previous project"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button><button class="h-round h-next1" type="button" aria-label="Next project"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div>
+        </div>
+        <button class="h-left" type="button"><span>Skip section</span><i><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></button>
+        <div class="h-bar" role="group" aria-label="Browse services and projects">
+          <button class="h-round h-prev" type="button" aria-label="Previous service"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button>
+          <p><span class="h-count"><b>01</b> / 04</span><span class="h-name" aria-live="polite">Operational systems</span></p>
+          <button class="h-round h-next" type="button" aria-label="Next service"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+          <button class="h-act" type="button"><span>See projects</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+          <span class="h-tip">Choose a service to see its projects.</span>
+        </div>
+        <button class="h-right off" type="button"><span>Next service</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+      </div>
+      <div id="work"></div>
+    </section>
+
+    <section class="launch long" id="process">
+      <div class="l-stage">
+        <i class="l-still" aria-hidden="true"></i>
+        <div class="l-copy">
+          <h2>From Concept to Launch: <span>How I Work</span></h2>
+        </div>
+        <ol class="l-list">
+          <li><h3><button type="button"><i aria-hidden="true">1</i>Discover &amp; Define</button></h3><p>Understand the vision, ask the right questions, and figure out what we're solving.</p></li>
+          <li><h3><button type="button"><i aria-hidden="true">2</i>Design &amp; Architect</button></h3><p>Plan the experience, structure the system, and choose the right tech.</p></li>
+          <li><h3><button type="button"><i aria-hidden="true">3</i>Develop &amp; Experiment</button></h3><p>Bring it to life with full-stack engineering, AI/ML, and creative thinking.</p></li>
+          <li><h3><button type="button"><i aria-hidden="true">4</i>Test &amp; Refine</button></h3><p>Break things, fix things, and polish every little detail.</p></li>
+          <li><h3><button type="button"><i aria-hidden="true">5</i>Deploy &amp; Deliver</button></h3><p>Take it live, keep it running, and make sure it makes an impact.</p></li>
+        </ol>
+        <p class="l-closing">From the first "What if?" to the final "It's live!" I make every step count.</p>
+      </div>
+    </section>
+
+    <section class="launch long" id="stack">
+      <div class="l-stage">
+        <i class="l-frame" aria-hidden="true"></i><i class="l-still" aria-hidden="true"></i>
+        <div class="l-copy"><h2>Tools <span>I build with</span></h2></div>
+        <ul class="l-list">
+          <li><h3><button type="button">Frontend</button></h3><ul><li>React.js</li><li>Next.js</li><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>jQuery</li><li>HTML5</li><li>CSS3</li><li>Responsive design</li><li>UI/UX</li></ul></li>
+          <li><h3><button type="button">Backend</button></h3><ul><li>Node.js</li><li>ExpressJS</li><li>FeathersJS</li><li>Python</li><li>Django</li><li>PHP</li><li>Laravel</li><li>CodeIgniter</li><li>TypeORM</li><li>REST APIs</li></ul></li>
+          <li><h3><button type="button">Databases</button></h3><ul><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>SQLite</li><li>FAISS (vector search)</li></ul></li>
+          <li><h3><button type="button">AI</button></h3><ul><li>RAG applications</li><li>Chatbots</li><li>Voice agents</li><li>Semantic search</li><li>Agentic AI</li><li>Generative AI</li><li>Multi-LLM apps</li><li>NLP</li><li>Claude Code</li><li>Lovable</li><li>Replit</li></ul></li>
+          <li><h3><button type="button">CMS &amp; E-commerce</button></h3><ul><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Wix</li><li>Elementor</li><li>Divi</li><li>GeneratePress</li><li>Custom themes &amp; plugins</li></ul></li>
+          <li><h3><button type="button">Hosting &amp; DevOps</button></h3><ul><li>AWS</li><li>AWS S3</li><li>DigitalOcean</li><li>Cloud hosting</li><li>Linux servers</li><li>Docker</li><li>CI/CD</li><li>Git</li><li>GitHub</li><li>Automated testing</li></ul></li>
+          <li><h3><button type="button">Integrations</button></h3><ul><li>Stripe</li><li>Payment gateways</li><li>HubSpot</li><li>GoHighLevel</li><li>Google Maps</li><li>Google Analytics</li><li>Email &amp; SMS</li></ul></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="launch" id="contact">
+      <div class="l-stage">
+        <i class="l-still" aria-hidden="true"></i>
+        <div class="l-copy"><h2><span>Let's Build</span> <span>Something Real</span></h2></div>
+        <div class="l-reach">
+          <button class="l-open" type="button" data-open-form>Open contact form</button>
+          <p>
+            <a class="link" href="mailto:developmentexpert121@gmail.com">developmentexpert121@gmail.com</a>
+            <a class="link" href="tel:+919875905950">Call 98759 05950</a>
+            <a class="link" href="assets/Ankita_Thakur_CV.pdf?v=4" download>Download CV</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© 2026 Ankita Thakur</p><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog id="contact-form" aria-labelledby="form-title">
+    <form>
+      <div class="form-head">
+        <h2 id="form-title">Tell me about your project</h2>
+        <button class="close" type="button" aria-label="Close form"></button>
+        <p>Share a few details and I'll get back to you.</p>
+      </div>
+      <div class="fields">
+        <label for="name"><span>Name <b aria-hidden="true">*</b></span><input id="name" name="name" autocomplete="name" maxlength="100" required></label>
+        <label for="email"><span>Email <b aria-hidden="true">*</b></span><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required></label>
+        <label for="phone">Phone<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label for="company">Company name<input id="company" name="company" autocomplete="organization" maxlength="100"></label>
+        <label for="service"><span>Project type <b aria-hidden="true">*</b></span><select id="service" name="service" required><option value="" disabled selected hidden></option><option>Operational systems</option><option>Platforms and business tools</option><option>Product experiences</option><option>RAG and intelligent workflows</option><option>Something else</option></select></label>
+        <label for="budget"><span>Estimated budget <b aria-hidden="true">*</b></span><input id="budget" name="budget" maxlength="60" required></label>
+        <label class="full" for="site">Website URL<input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200"></label>
+        <label class="full" for="message"><span>Message <b aria-hidden="true">*</b></span><textarea id="message" name="message" rows="4" maxlength="2500" required></textarea></label>
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <p class="status" role="status"></p>
+      <button class="button" type="submit">Send message</button>
+    </form>
+    <div class="done" hidden>
+      <h2 tabindex="-1">Message sent</h2>
+      <p>Thank you. I have your details and will get back to you.</p>
+      <button class="button" type="button">Close</button>
+    </div>
+  </dialog>
+  <dialog class="h-detail" aria-labelledby="h-detail-title">
+    <div class="h-top"><p><b>01</b> / 04<span></span></p><button class="h-round h-close" type="button" aria-label="Close details"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <img class="h-photo" alt="">
+    <div class="h-body"></div>
+    <div class="h-turn"><button class="h-go" type="button" data-open-form>Start this project</button><button class="h-round h-before" type="button" aria-label="Previous project"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button><button class="h-round h-after" type="button" aria-label="Next project"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div>
+  </dialog>
+
+  <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 56 56" width="56" height="56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="25.5" /><circle class="done-so-far" cx="28" cy="28" r="25.5" pathLength="1" /><path d="M28 37V20m-7 7 7-7 7 7" /></svg></button>
+  <script src="script.js?v=96"></script>
+  <script defer src="services/figure.js?v=1"></script>
+  <script defer src="services/hall.js?v=90"></script>
+  <script defer src="launch/launch.js?v=99"></script>
+</body>
+</html>
